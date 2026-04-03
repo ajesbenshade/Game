@@ -1,0 +1,18 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Validate Godot Project",
+			"type": "shell",
+			"command": "godot",
+			"args": [
+				"--headless",
+				"--path",
+				".",
+				"--quit"
+			],
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

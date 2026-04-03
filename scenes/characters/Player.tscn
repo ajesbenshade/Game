@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/player.gd" id="1_player_script"]
+
+[sub_resource type="CapsuleShape3D" id="1_player_shape"]
+radius = 0.45
+height = 1.1
+
+[sub_resource type="CapsuleMesh" id="2_player_mesh"]
+radius = 0.45
+mid_height = 1.1
+
+[sub_resource type="BoxMesh" id="3_accent_mesh"]
+size = Vector3(0.6, 0.2, 0.6)
+
+[sub_resource type="SphereShape3D" id="4_tag_shape"]
+radius = 1.1
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, 0)
+shape = SubResource("1_player_shape")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="VisualRoot"]
+position = Vector3(0, 1, 0)
+mesh = SubResource("2_player_mesh")
+
+[node name="Accent" type="MeshInstance3D" parent="VisualRoot"]
+position = Vector3(0, 1.75, 0)
+mesh = SubResource("3_accent_mesh")
+
+[node name="CameraTarget" type="Marker3D" parent="."]
+position = Vector3(0, 1.55, 0)
+
+[node name="CarrySocket" type="Marker3D" parent="."]
+position = Vector3(0.55, 1.25, 0)
+
+[node name="TagArea" type="Area3D" parent="."]
+monitoring = true
+monitorable = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TagArea"]
+position = Vector3(0, 1, 0)
+shape = SubResource("4_tag_shape")
